@@ -1,8 +1,7 @@
 # Python: Getting Started
 
 A small Flask app that can be deployed to Heroku. It serves a home page and a
-`/database` page that writes a timestamp and random string to PostgreSQL and
-displays all stored records.
+`/database` page that displays records stored in PostgreSQL.
 Use `/dbinput` to submit an additional string; it is saved with the current
 timestamp and shown with the other records on `/database`.
 
@@ -15,8 +14,8 @@ timestamp and shown with the other records on `/database`.
 4. Start the server with `python app.py` and open `http://localhost:5000`.
 
 The `/database` route creates the `table_timestamp_and_random_string` table if
-needed, inserts a timestamp and a new random string on each request, and
-displays all stored records.
+needed and displays all stored records. Refreshing this page does not add a
+record; new records are created only when a string is submitted at `/dbinput`.
 
 ## Deploy to Heroku
 

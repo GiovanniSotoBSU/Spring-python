@@ -1,15 +1,9 @@
 import os
-import secrets
-import string
 
 import psycopg
 from flask import Flask, redirect, render_template, request, url_for
 
 app = Flask(__name__)
-
-def get_random_string(length=16):
-    alphabet = string.ascii_letters + string.digits
-    return "".join(secrets.choice(alphabet) for _ in range(length))
 
 
 def get_database_url():
@@ -60,11 +54,6 @@ def database():
     with psycopg.connect(get_database_url()) as connection:
         with connection.cursor() as cursor:
             create_records_table(cursor)
-            cursor.execute(
-                "INSERT INTO table_timestamp_and_random_string "
-                "(tick, random_string) VALUES (now(), %s)",
-                (get_random_string(),),
-            )
             cursor.execute(
                 "SELECT tick, random_string FROM table_timestamp_and_random_string"
             )
