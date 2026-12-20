@@ -58,7 +58,7 @@ def database():
                 "SELECT tick, random_string FROM table_timestamp_and_random_string"
             )
             records = [
-                f"Read from DB: {row[0]}, Random string: {row[1]}"
+                f"Read from DB: {row[0]} {row[1]}"
                 for row in cursor.fetchall()
             ]
 
