@@ -24,7 +24,13 @@
 /dist/
 /nbdist/
 /.nb-gradle/
-docs/gradle-getting-started
 docs/tmp
 .vscode/
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/

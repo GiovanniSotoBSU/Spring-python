@@ -1,10 +1,10 @@
 version: 2
 updates:
-  - package-ecosystem: "gradle"
+  - package-ecosystem: "pip"
     directory: "/"
     schedule:
       interval: "monthly"
     groups:
-      gradle:
+      python:
         patterns:
           - "*"

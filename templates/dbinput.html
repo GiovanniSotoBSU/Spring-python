@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Add a database string</h1>
+    {% if error %}
+    <p class="alert alert-danger" role="alert">{{ error }}</p>
+    {% endif %}
+    <form action="{{ url_for('dbinput') }}" method="post">
+        <div class="form-group">
+            <label for="random_string">String (1-50 characters)</label>
+            <input class="form-control" type="text" id="random_string" name="random_string"
+                   maxlength="50" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Save string</button>
+    </form>
+</div>
+{% endblock %}
